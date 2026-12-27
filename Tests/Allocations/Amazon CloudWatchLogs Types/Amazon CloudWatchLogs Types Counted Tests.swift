@@ -1,6 +1,9 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Amazon_CloudWatchLogs_Types
     import Benchmark
+    import Byte
+    import Coder
+    import JSON
     import HTTP
     import HTTP_Router
     import HTTP_Router_Interface
@@ -31,6 +34,27 @@
                 do throws(HTTP.Router.Error) { try refusal.serialize(refused, into: &response) } catch {}
                 Benchmark.consume(response)
             }
+        }
+
+        @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.CloudWatchLogs.origin(region:)", expected: 3) { Benchmark.consume(Amazon.CloudWatchLogs.origin()) }
+            Self.record("Amazon.CloudWatchLogs.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.CloudWatchLogs.dualStackOrigin()) }
+            Self.record("Amazon.CloudWatchLogs.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.CloudWatchLogs.fipsOrigin()) }
+            Self.record("Amazon.CloudWatchLogs.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.CloudWatchLogs.fipsDualStackOrigin()) }
+        }
+
+        @Test
+        func `Coders written by hand`() {
+            let metadata = Amazon.CloudWatchLogs.LiveTailSessionMetadata()
+            Self.record("Amazon.CloudWatchLogs.Indirect.init(_:)", expected: 1) { Benchmark.consume(Amazon.CloudWatchLogs.Indirect(metadata)) }
+            let text: [Byte] = "{}".utf8.map(Byte.init(bitPattern:))
+            Self.record("Amazon.CloudWatchLogs.Indirect.Codec.parse(_:)", expected: 1) { Self.parse(text, with: Amazon.CloudWatchLogs.Indirect<Amazon.CloudWatchLogs.LiveTailSessionMetadata>.coder) }
+            Self.record("Amazon.CloudWatchLogs.Alternatives.parse(_:)", expected: 0) { Self.parse(text, with: Amazon.CloudWatchLogs.StartLiveTailResponseStream.coder) }
+        }
+
+        static func parse<Coder: JSON.Coding>(_ text: [Byte], with coder: Coder) where Coder.Input == JSON.Span.Stream, Coder.Failure == JSON.Error {
+            do throws(JSON.Error) { Benchmark.consume(try coder.parse(text.span)) } catch {}
         }
     }
 #endif
