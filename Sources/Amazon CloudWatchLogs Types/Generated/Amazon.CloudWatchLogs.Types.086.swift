@@ -50,6 +50,7 @@ extension Amazon.CloudWatchLogs {
         @Named("upperCaseString")
         public var upperCaseString: Amazon.CloudWatchLogs.UpperCaseString?
 
+        @inline(never)
         public init(
             addKeys: Amazon.CloudWatchLogs.AddKeys? = nil,
             copyValue: Amazon.CloudWatchLogs.CopyValue? = nil,

@@ -1,6 +1,6 @@
 public import Amazon_CloudWatchLogs_Types
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension Amazon.CloudWatchLogs {
     public struct Path: Sendable {
@@ -787,6 +787,7 @@ extension Amazon.CloudWatchLogs.Path {
         try await self.contract.listTagsForResource(AmazonCloudWatchLogsContracts.API.Request.ListTagsForResource(resourceArn: resourceArn))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func listTagsLogGroup(logGroupName: String) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.ListTagsLogGroupResponse {
         try await self.contract.listTagsLogGroup(AmazonCloudWatchLogsContracts.API.Request.ListTagsLogGroup(logGroupName: logGroupName))
     }
@@ -1051,6 +1052,7 @@ extension Amazon.CloudWatchLogs.Path {
         try await self.contract.stopQuery(AmazonCloudWatchLogsContracts.API.Request.StopQuery(queryId: queryId))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func tagLogGroup(logGroupName: String, tags: [String: String]) async throws(Amazon.CloudWatchLogs.Failure) {
         try await self.contract.tagLogGroup(AmazonCloudWatchLogsContracts.API.Request.TagLogGroup(logGroupName: logGroupName, tags: tags))
     }
@@ -1070,6 +1072,7 @@ extension Amazon.CloudWatchLogs.Path {
         try await self.contract.testTransformer(AmazonCloudWatchLogsContracts.API.Request.TestTransformer(transformerConfig: transformerConfig, logEventMessages: logEventMessages))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func untagLogGroup(logGroupName: String, tags: [String]) async throws(Amazon.CloudWatchLogs.Failure) {
         try await self.contract.untagLogGroup(AmazonCloudWatchLogsContracts.API.Request.UntagLogGroup(logGroupName: logGroupName, tags: tags))
     }
