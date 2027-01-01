@@ -1,6 +1,5 @@
 public import Amazon_CloudWatchLogs_Types
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 
 extension Amazon.CloudWatchLogs {
     public struct Path: Sendable {
@@ -616,7 +615,7 @@ extension Amazon.CloudWatchLogs.Path {
     public func getLogObject(
         logObjectPointer: String,
         unmask: Bool? = nil
-    ) async throws(Amazon.CloudWatchLogs.Failure) -> HTTP.Stream<Amazon.CloudWatchLogs.GetLogObjectResponseStream, Amazon.CloudWatchLogs.Failure> {
+    ) async throws(Amazon.CloudWatchLogs.Failure) -> Async.Sequence.Witness<Amazon.CloudWatchLogs.GetLogObjectResponseStream, Amazon.CloudWatchLogs.Failure> {
         try await self.contract.getLogObject(AmazonCloudWatchLogsContracts.API.Request.GetLogObject(logObjectPointer: logObjectPointer, unmask: unmask))
     }
 
@@ -1013,7 +1012,7 @@ extension Amazon.CloudWatchLogs.Path {
         logStreamNames: [String]? = nil,
         logStreamNamePrefixes: [String]? = nil,
         logEventFilterPattern: String? = nil
-    ) async throws(Amazon.CloudWatchLogs.Failure) -> HTTP.Stream<Amazon.CloudWatchLogs.StartLiveTailResponseStream, Amazon.CloudWatchLogs.Failure> {
+    ) async throws(Amazon.CloudWatchLogs.Failure) -> Async.Sequence.Witness<Amazon.CloudWatchLogs.StartLiveTailResponseStream, Amazon.CloudWatchLogs.Failure> {
         try await self.contract.startLiveTail(
             AmazonCloudWatchLogsContracts.API.Request.StartLiveTail(
                 logGroupIdentifiers: logGroupIdentifiers,

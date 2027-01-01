@@ -1,4 +1,5 @@
 public import Amazon_CloudWatchLogs_Types
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -142,7 +143,7 @@ extension AmazonCloudWatchLogsContracts {
             ) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.GetLogGroupFieldsResponse
             func getLogObject(
                 _ request: AmazonCloudWatchLogsContracts.API.Request.GetLogObject
-            ) async throws(Amazon.CloudWatchLogs.Failure) -> HTTP.Stream<Amazon.CloudWatchLogs.GetLogObjectResponseStream, Amazon.CloudWatchLogs.Failure>
+            ) async throws(Amazon.CloudWatchLogs.Failure) -> Async.Sequence.Witness<Amazon.CloudWatchLogs.GetLogObjectResponseStream, Amazon.CloudWatchLogs.Failure>
             func getLogRecord(_ request: AmazonCloudWatchLogsContracts.API.Request.GetLogRecord) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.GetLogRecordResponse
             func getLookupTable(_ request: AmazonCloudWatchLogsContracts.API.Request.GetLookupTable) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.GetLookupTableResponse
             func getQueryResults(_ request: AmazonCloudWatchLogsContracts.API.Request.GetQueryResults) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.GetQueryResultsResponse
@@ -217,7 +218,7 @@ extension AmazonCloudWatchLogsContracts {
             func putTransformer(_ request: AmazonCloudWatchLogsContracts.API.Request.PutTransformer) async throws(Amazon.CloudWatchLogs.Failure)
             func startLiveTail(
                 _ request: AmazonCloudWatchLogsContracts.API.Request.StartLiveTail
-            ) async throws(Amazon.CloudWatchLogs.Failure) -> HTTP.Stream<Amazon.CloudWatchLogs.StartLiveTailResponseStream, Amazon.CloudWatchLogs.Failure>
+            ) async throws(Amazon.CloudWatchLogs.Failure) -> Async.Sequence.Witness<Amazon.CloudWatchLogs.StartLiveTailResponseStream, Amazon.CloudWatchLogs.Failure>
             func startQuery(_ request: AmazonCloudWatchLogsContracts.API.Request.StartQuery) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.StartQueryResponse
             func stopQuery(_ request: AmazonCloudWatchLogsContracts.API.Request.StopQuery) async throws(Amazon.CloudWatchLogs.Failure) -> Amazon.CloudWatchLogs.StopQueryResponse
             func tagLogGroup(_ request: AmazonCloudWatchLogsContracts.API.Request.TagLogGroup) async throws(Amazon.CloudWatchLogs.Failure)
