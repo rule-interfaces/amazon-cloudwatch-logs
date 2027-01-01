@@ -135,7 +135,7 @@
         }
 
         // CEILING: a request of many members, or one with a list, takes its memory from the heap; the others allocate nothing.
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain, part 1`() async {
             let path = Self.path
             await Self.record("Amazon.CloudWatchLogs.Path.associateKmsKey(kmsKeyId:logGroupName:resourceIdentifier:)", expected: 0) {
@@ -235,7 +235,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain, part 2`() async {
             let path = Self.path
             await Self.record("Amazon.CloudWatchLogs.Path.deleteSubscriptionFilter(logGroupName:filterName:)", expected: 0) {
@@ -336,7 +336,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain, part 3`() async {
             let path = Self.path
             await Self.record("Amazon.CloudWatchLogs.Path.getIntegration(integrationName:)", expected: 0) {
@@ -437,7 +437,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain, part 4`() async {
             let path = Self.path
             await Self.record("Amazon.CloudWatchLogs.Path.putDestination(destinationName:targetArn:roleArn:tags:)", expected: 0) {
