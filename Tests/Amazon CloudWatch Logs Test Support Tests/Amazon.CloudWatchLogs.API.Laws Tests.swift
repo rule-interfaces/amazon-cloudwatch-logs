@@ -12,7 +12,7 @@ extension `Amazon.CloudWatchLogs.API.Laws Tests` {
         let sent = try Amazon.CloudWatchLogs.API.router.request(for: call).content
         let logs = Amazon.CloudWatchLogs.API(sending: { (asked: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
             guard asked.content == sent else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: "{\"nextForwardToken\":\"f\"}".utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{\"nextForwardToken\":\"f\"}"))
         })
 
         #expect(try Amazon.CloudWatchLogs.API.Laws.reads(call))

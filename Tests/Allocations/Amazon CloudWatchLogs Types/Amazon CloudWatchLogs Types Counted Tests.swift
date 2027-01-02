@@ -48,7 +48,7 @@
         func `Coders written by hand`() {
             let metadata = Amazon.CloudWatchLogs.LiveTailSessionMetadata()
             Self.record("Amazon.CloudWatchLogs.Indirect.init(_:)", expected: 1) { Benchmark.consume(Amazon.CloudWatchLogs.Indirect(metadata)) }
-            let text: [Byte] = "{}".utf8.map(Byte.init(bitPattern:))
+            let text: [Byte] = [Byte](utf8: "{}")
             Self.record("Amazon.CloudWatchLogs.Indirect.Codec.parse(_:)", expected: 1) { Self.parse(text, with: Amazon.CloudWatchLogs.Indirect<Amazon.CloudWatchLogs.LiveTailSessionMetadata>.coder) }
             Self.record("Amazon.CloudWatchLogs.Alternatives.parse(_:)", expected: 0) { Self.parse(text, with: Amazon.CloudWatchLogs.StartLiveTailResponseStream.coder) }
         }
